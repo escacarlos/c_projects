@@ -1,8 +1,8 @@
 build:
-	gcc -Wall -Wfatal-errors -std=c99 ./src/*.c -lSDL2 -lm -o renderer.out
+	gcc -Wall -Wfatal-errors -std=c99 ./src/*.c -lSDL2 -lm -o renderer
 
 run:
-	./renderer.out
+	./renderer
 
 clean:
-	rm renderer.out
+	del renderer.exe

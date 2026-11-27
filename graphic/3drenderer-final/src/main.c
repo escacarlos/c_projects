@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
+#define SDL_MAIN_HANDLED
 #include <SDL2/SDL.h>
+#include <math.h>
 #include "upng.h"
 #include "array.h"
 #include "display.h"
@@ -58,7 +60,7 @@ void setup(void) {
     // Initialize frustum planes with a point and a normal
     init_frustum_planes(fov_x, fov_y, znear, zfar);
 
-    #define M_PI 3.14159265358979323846
+    //#define M_PI 3.14159265358979323846
     // Loads mesh entities
     load_mesh("./assets/runway.obj", "./assets/runway.png", vec3_new(1, 1, 1), vec3_new(0, -1.5, +23), vec3_new(0, 0, 0));
     load_mesh("./assets/f22.obj", "./assets/f22.png", vec3_new(1, 1, 1), vec3_new(0, -1.3, +5), vec3_new(0, -M_PI/2, 0));

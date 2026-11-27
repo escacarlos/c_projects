@@ -1,4 +1,6 @@
 #include "display.h"
+#include <stdio.h>
+#include <math.h>
 
 static SDL_Window* window = NULL;
 static SDL_Renderer* renderer = NULL;
