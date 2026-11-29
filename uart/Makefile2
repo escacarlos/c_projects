@@ -1,0 +1,24 @@
+CC ?= gcc
+CFLAGS := -std=c17 -Wall -Wextra -Werror -pedantic -Iinclude
+
+BUILD_DIR := build
+TARGET := $(BUILD_DIR)/vuart_smoke.exe
+
+SRCS := src/vuart_hw.c src/vuart_drv.c src/main.c
+HDRS := include/vuart_regs.h include/vuart_hw.h include/vuart_drv.h
+
+.PHONY: all clean run
+
+all: $(TARGET)
+
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+$(TARGET): $(BUILD_DIR) $(SRCS) $(HDRS)
+	$(CC) $(CFLAGS) $(SRCS) -o $(TARGET)
+
+run: $(TARGET)
+	./$(TARGET)
+
+clean:
+	rm -rf $(BUILD_DIR)
